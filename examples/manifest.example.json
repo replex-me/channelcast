@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "channelcast-manifest-v1",
+  "episodeId": "sample-ep01",
+  "channelKey": "en",
+  "language": "en",
+  "gatesPassed": true,
+  "video": {
+    "path": "sample-ep01.mp4",
+    "sha256": "",
+    "durationSec": 48.5,
+    "hasLicensedBgmOnly": true
+  },
+  "youtube": {
+    "title": "Why Simple Systems Outlast Complex Ones",
+    "description": "A 1-minute breakdown of why local-first SQLite architectures beat over-engineered stacks.",
+    "tags": ["engineering", "architecture", "shorts"],
+    "categoryId": "27",
+    "privacyStatus": "private",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en",
+    "pinnedComment": "Which over-engineered tool did you simplify recently?"
+  },
+  "social": {
+    "instagram": {
+      "caption": "Why simple systems outlast complex ones. Swipe for the 3-step blueprint.",
+      "reelsCaption": "Simple beats complex every single time."
+    },
+    "facebook": {
+      "post": "Most teams reach for distributed queues before they even outgrow a single SQLite WAL file.",
+      "reelsDescription": "Why simple local-first systems win."
+    },
+    "threads": {
+      "posts": [
+        "Hot take: 90% of creator automation stacks do not need Postgres, Redis, or Temporal.",
+        "A single SQLite WAL file with step-level checkpoints handles 20+ global channels effortlessly."
+      ],
+      "topicTag": "SoftwareEngineering"
+    }
+  }
+}

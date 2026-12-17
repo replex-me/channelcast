@@ -1,0 +1,12 @@
+name: channelcast-token-watchdog
+description: "Daily OAuth/Meta/Threads token health check and automatic Threads 60-day refresh"
+schedule: "0 9 * * *"
+
+env:
+  - CHANNELCAST_HOME: "${CHANNELCAST_HOME:-/path/to/your/workspace}"
+  - CHANNELCAST_BIN: "${CHANNELCAST_BIN:-channelcast}"
+
+steps:
+  - name: check_and_refresh_tokens
+    dir: "${CHANNELCAST_HOME}"
+    command: "${CHANNELCAST_BIN} tokens --refresh --strict"

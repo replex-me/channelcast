@@ -1,0 +1,106 @@
+{
+  "defaultChannel": "en",
+  "channels": {
+    "en": {
+      "name": "ExampleBrand",
+      "handle": "@ExampleBrand",
+      "language": "en",
+      "country": "US",
+      "timezone": "America/New_York",
+      "preferredSlotsLocal": ["17:00", "12:00"],
+      "preferredDays": ["FRI", "SAT", "SUN"],
+      "titleMaxChars": 50,
+      "titleAvoidChars": ["#", "[", "]"],
+      "maxTags": 5,
+      "youtube": {
+        "enabled": true,
+        "channelId": "UC_YOUR_ENGLISH_CHANNEL_ID",
+        "categoryId": "27",
+        "clientSecretPath": "~/.config/channelcast/client_secret.json",
+        "tokenPath": "~/.config/channelcast/youtube_token_en.json",
+        "autoDubbing": true,
+        "uploadCaptions": true,
+        "captionLanguages": ["es", "de", "fr"],
+        "localizationLanguages": ["es", "de", "fr", "pt", "ja"],
+        "branding": {
+          "country": "US",
+          "description": "Sharp 1-minute insights on engineering, business, and systems.",
+          "keywords": "\"ExampleBrand\" \"insights\" \"shorts\""
+        }
+      },
+      "meta": {
+        "enabled": true,
+        "handle": "@examplebrand",
+        "instagramAccountId": "",
+        "facebookPageId": "",
+        "threadsUserId": "",
+        "tokenPath": "~/.config/channelcast/meta_token_en.json",
+        "captionMaxChars": 2200,
+        "carouselDelayDays": 2,
+        "threadsDelayDays": 4
+      }
+    },
+    "es": {
+      "name": "ExampleBrand Español",
+      "handle": "@examplebrandes",
+      "language": "es",
+      "country": "MX",
+      "timezone": "America/Mexico_City",
+      "preferredSlotsLocal": ["18:00", "12:00"],
+      "preferredDays": ["FRI", "SAT", "SUN"],
+      "titleMaxChars": 45,
+      "titleAvoidChars": ["#", "[", "]"],
+      "maxTags": 5,
+      "youtube": {
+        "enabled": false
+      },
+      "meta": {
+        "enabled": true,
+        "handle": "@examplebrandes",
+        "instagramAccountId": "",
+        "facebookPageId": "",
+        "threadsUserId": "",
+        "tokenPath": "~/.config/channelcast/meta_token_es.json",
+        "captionMaxChars": 2200,
+        "carouselDelayDays": 2,
+        "threadsDelayDays": 4
+      }
+    }
+  },
+  "mediaHosting": {
+    "provider": "r2",
+    "metaAppId": "",
+    "bucket": "your-temp-media-bucket",
+    "region": "auto",
+    "endpointUrl": "https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com",
+    "prefix": "meta-publish/",
+    "presignExpirySec": 3600,
+    "autoCleanupAfterPublish": false
+  },
+  "governance": {
+    "youtubeDailyQuotaCap": 8500,
+    "youtubeQuotaScope": "gcp:youtube-default",
+    "dailyPublishLimit": {
+      "youtube": 2,
+      "instagram": 2,
+      "facebook": 2,
+      "threads": 3
+    },
+    "minCooldownSec": 1800,
+    "circuitOpenMinutes": 30,
+    "tokenWarnDays": 14,
+    "tokenHighDays": 7,
+    "tokenCriticalDays": 1,
+    "compliance": {
+      "blockedPatterns": [
+        "(?:\\bTODO\\s*[:\\]]|\\[TODO\\])",
+        "\\bTBD\\b"
+      ],
+      "foreignDisallowedPatterns": [],
+      "affiliateUrlPatterns": [
+        "amzn\\.to",
+        "amazon\\."
+      ]
+    }
+  }
+}

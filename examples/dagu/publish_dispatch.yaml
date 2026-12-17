@@ -1,0 +1,18 @@
+name: channelcast-publish-dispatch
+description: "Scan new release manifests (plan) and execute due scheduled jobs (dispatch)"
+schedule: "*/30 * * * *"
+
+env:
+  - CHANNELCAST_HOME: "${CHANNELCAST_HOME:-/path/to/your/workspace}"
+  - CHANNELCAST_BIN: "${CHANNELCAST_BIN:-channelcast}"
+
+steps:
+  - name: plan_new_releases
+    dir: "${CHANNELCAST_HOME}"
+    command: "${CHANNELCAST_BIN} plan"
+
+  - name: dispatch_due_jobs
+    dir: "${CHANNELCAST_HOME}"
+    depends:
+      - plan_new_releases
+    command: "${CHANNELCAST_BIN} dispatch --non-interactive --defer-captions --limit 10"
